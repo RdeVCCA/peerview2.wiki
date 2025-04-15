@@ -11,7 +11,11 @@ The teck stack currently used is
 
 # Why...
 ## Nunjucks
-Nunjucks was chosen because it promised to have a syntax similar to Jinja. Jinja is already taught in the computing curriculum. However, because Jinja was made for Python and Nunjucks was made for JS, there are parts where their syntax is different, but they are still very similar.
+Nunjucks was chosen because it promised to have a syntax similar to Jinja. Jinja is already taught in the computing curriculum. I did say that "taught in the Computing curriculum" is not a top consideration, but taking a look at other templating engines out there, they are either too ugly (EJS), too different (Pug) or are just ever so slightly different from Jinja that it would be easy to confuse both of them (Handlebars).
+
+However, because Jinja was made for Python and Nunjucks was made for JS, there are parts where their syntax is different, but they are still very similar.
+
+Plus, the Nunjucks docs literally state how to use it with Express.
 
 ## Express
 Express was chosen because it was widely adopted. I was hoping to use Node.js' large ecosystem to make some coding tasks easier (especially authentication) and Express is very commonly used so I chose it.

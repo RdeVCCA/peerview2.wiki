@@ -48,7 +48,7 @@ On top of that, most popular frontend frameworks introduce a metric ton of tooli
 Compare this with Nunjucks. It's basically a JS package that converts template files (`.njk`) to valid HTML for your server to hand over to the browser. I'm not saying it's simple, but it's way more intuitive and doesn't come with all that garbage, plus I can actually guarantee that the HTML output is not only human readable, but also has changed only in the places I told it to, when I have to debug the HTML output.
 
 ## SCSS
-Sass or SCSS are languages to compile to CSS. I'm trying to redesign PeerView so that it isn't too difficult to implement (unlike the original, huh I wonder who designed it), thus there really is no need for these. At most it helps save maybe 2-3 lines of CSS per file? I don't really want to deal with compiling even more files on top of TS.
+Sass or SCSS are languages that compile to CSS. I'm trying to redesign PeerView so that it isn't too difficult to implement (unlike the original, huh I wonder who designed it), thus there really is no need for these. At most it helps save maybe 2-3 lines of CSS per file? I don't really want to deal with compiling even more files on top of TS.
 
 ## Tailwind
 ...just write CSS?

@@ -1,3 +1,5 @@
+_(don't confuse this with the "Development" page)_
+
 In most situations, when you want to deploy a project to cPanel, you:
 - log into cPanel
 - press the "Git Version Control" button

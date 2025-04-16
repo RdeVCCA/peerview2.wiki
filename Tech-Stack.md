@@ -50,6 +50,9 @@ Compare this with Nunjucks. It's basically a JS package that converts template f
 ## SCSS
 Sass or SCSS are languages to compile to CSS. I'm trying to redesign PeerView so that it isn't too difficult to implement (unlike the original, huh I wonder who designed it), thus there really is no need for these. At most it helps save maybe 2-3 lines of CSS per file? I don't really want to deal with compiling even more files on top of TS.
 
+## Tailwind
+...just write CSS?
+
 ## Python
 I don't trust the code I write in Python because there is no way to guarantee that I passed in the correct values and didn't forget to handle
 a `None` somewhere. This is especially true when dealing with fetching data from a database.

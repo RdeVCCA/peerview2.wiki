@@ -56,6 +56,7 @@ I have defined 3 tasks in `package.json`:
   - Note that you don't have to compile the TypeScript files beforehand for this to work.
   - This command **will not** compile the TypeScript files for you.
 - `npm run build` will compile all TypeScript files into a `dist/` folder.
+  - This is **not** what Github Actions uses to compile the TypeScript files.
 - `npm run start` will start the server.
   - This is **assuming you have compiled with `npm run build`**.
   - This is **not** what the server in cPanel runs to start the server (although for now they do call the same script, this may change in the future).

@@ -1,5 +1,16 @@
 _(don't confuse this with the "Development" page)_
 
+> [!IMPORTANT]
+> tl;dr:
+>
+> To deploy to server:
+> - Press "Actions" at the top bar.
+> - On the left click "Compile and deploy to server".
+> - At the top of the list of previous workflow runs, click on the "Run workflow" button.
+> - In the dropdown that appears, click the green "Run workflow" button.
+> - Wait for the new workflow to appear and finish.
+> - Log into cPanel, press "Setup Node.js app" and click the restart button beside "peerview2".
+
 In most situations, when you want to deploy a project to cPanel, you:
 - log into cPanel
 - press the "Git Version Control" button

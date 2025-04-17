@@ -51,6 +51,11 @@ npm install
 to install all required dependencies.
 
 ## NPM tasks
+> [!CAUTION]
+> **NEVER** run any of these in cPanel! None of these will work in cPanel and will cause massive problems like spawning processes until it hits the limit, making the Node app impossible to stop and more.
+>
+> To deploy the code to the server, read the "Deployment" page.
+
 I have defined 3 tasks in `package.json`:
 - Running `npm run dev` will start a development server that will auto-refresh when you change a file.
   - Note that you don't have to compile the TypeScript files beforehand for this to work.

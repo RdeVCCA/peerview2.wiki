@@ -3,7 +3,7 @@ _(don't confuse this with the "Development" page)_
 > [!IMPORTANT]
 > tl;dr:
 >
-> To deploy to server:
+> To deploy:
 > - Press "Actions" at the top bar.
 > - On the left click "Compile and deploy to server".
 > - At the top of the list of previous workflow runs, click on the "Run workflow" button.
@@ -24,7 +24,7 @@ However, this repo doesn't actually contain a `.cpanel.yml`. This is because we 
 The way this is done is rather cumbersome, but I've automated all of it so you can deploy with a button click.
 
 # Github Actions
-Remember that `.cpanel.yml` is a list of commands that tell cPanel how to deploy your repository. Github has Github actions, which is a similar concept: you can specify a list of commands and it will do whatever you tell it to. More specifically, it allocates a random computer (server) they own temporarily to run the scripts you wrote.
+Remember that `.cpanel.yml` is a list of commands that tell cPanel how to deploy your repository. Github has Github Actions, which is a similar concept: you can specify a list of commands and it will do whatever you tell it to. More specifically, it allocates a random computer (server) they own temporarily to run the scripts you wrote.
 
 ## Usage
 To use it, click on the "Actions" button on the top, then on the left click "Compile and deploy to server". Now at the top of the list there's a "Run workflow" button, click it and press the green "Run workflow" button.

@@ -9,7 +9,7 @@ _(don't confuse this with the "Development" page)_
 > - At the top of the list of previous workflow runs, click on the "Run workflow" button.
 > - In the dropdown that appears, click the green "Run workflow" button.
 > - Wait for the new workflow to appear and finish.
-> - Log into cPanel, press "Setup Node.js app" and click the restart button beside "peerview2".
+> - There is no need to restart the Node.js app in cPanel.
 
 In most situations, when you want to deploy a project to cPanel, you:
 - log into cPanel

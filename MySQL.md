@@ -1,0 +1,38 @@
+> [!IMPORTANT]
+> tl;dr:
+>
+> - Use `utf8mb4` as the character encoding for tables.
+> - Use one of `utf8mb4_unicode_520_nopad_ci`, `utf8mb4_unicode_520_ci` or `utf8mb4_bin` as the collation for tables.
+>   - Read below to see the difference.
+> - Read the sections below to understand what character encoding and collation are.
+
+MySQL is quite similar to SQLite but with an important difference: in SQLite you open a `.db` file directly. In MySQL, a server opens a database for you, where you can then use a connection to communicate with the server to retrieve data.
+
+# Character encoding
+Computers can only think in terms of binary and not text. Hence, engineers came up with a solution to allow computers to "understand" text: have every computer obey a huge table that maps bytes to characters. The problem is getting everyone to use the same table.
+
+The most notable such table is ASCII which maps Latin letters, common symbols and special characters to numbers 0-127. However, the most common one today is called UTF-8, where every character can take anywhere from 1 to 4 bytes.
+
+Quite a few of RdeV's sites actually have problems with character encoding. The default encoding appears to be ISO/IEC 8859-1:1998 (ISO 8859-1 in short) for whatever reason, and many of the databases actually use this character encoding. The problem is that ISO 8859-1 maps characters slightly differently from UTF-8 and most computers expect UTF-8, so when computers receive info from the database they end up interpreting the bytes wrongly and display garbage.
+
+## MySQL and UTF-8
+MySQL in the past messed up UTF-8 encoding slightly by using utf8mb3. utf8mb3 is basically UTF-8, but each character can only take up a maximum of 3 bytes. However, modern UTF-8 also contains characters that need 4 bytes to encode. To fix this, MySQL introduced utf8mb4, which is UTF-8 but every character can occupy up to 4 bytes.
+
+# Collation
+MySQL needs to know how to check if 2 strings are equal. The algorithm it uses is called "collation".
+
+This might seem like a dumb thing to specify, but collation can change the behaviour of SQL queries dramatically. With the right collation, we can get MySQL to ignore case when doing `SELECT` statements. However, checking if 2 strings are equal while ignoring case isn't an easy problem considering all the languages Unicode supports.
+
+## `ci`
+Unicode sometimes puts out huge tables that specify letters that are just lowercase/uppercase versions of each other. MySQL uses these tables to ignore case. In the version of MySQL that cPanel uses, the latest version of this table is version 5.2.0 and can be found as `utf8mb4_unicode_520_ci`, where `520` is the version and `ci` means case-insensitive. There is a similar collation, `utf8mb4_unicode_ci` that is the same thing but an older version (4.0.0).
+
+## `nopad`
+`nopad` collations are collations that take into account trailing spaces. When using a `nopad` collation, `'a   ' != 'a'`. In contrast, for non-`nopad` collations, `'a   ' = 'a'`.
+
+## Comparison table
+|     |Exact match        |Ignore trailing space|Ignore case                                             |Ignore trailing space and case              |
+|-----|-------------------|---------------------|--------------------------------------------------------|--------------------------------------------|
+|4.0.0|`utf8mb4_bin_nopad`|`utf8mb4_bin`        |`utf8mb4_unicode_nopad_ci` or `utf8mb4_general_nopad_ci`|`utf8mb4_unicode_ci` or `utf8mb4_general_ci`|
+|5.2.0|_(no such thing)_  |_(no such thing)_    |`utf8mb4_unicode_520_nopad_ci`                          |`utf8mb4_unicode_520_ci`                    |
+
+The difference between `unicode` and `general` is that `unicode` collations follow Unicode exactly while `general` collations perform some shortcuts to make things a bit faster. However, servers nowadays are fast and the speed boost you get from `general` doesn't matter that much anymore. Use `unicode` instead.

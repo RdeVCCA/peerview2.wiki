@@ -36,3 +36,23 @@ Unicode sometimes puts out huge tables that specify letters that are just lowerc
 |5.2.0|_(no such thing)_  |_(no such thing)_    |`utf8mb4_unicode_520_nopad_ci`                          |`utf8mb4_unicode_520_ci`                    |
 
 The difference between `unicode` and `general` is that `unicode` collations follow Unicode exactly while `general` collations perform some shortcuts to make things a bit faster. However, servers nowadays are fast and the speed boost you get from `general` doesn't matter that much anymore. Use `unicode` instead.
+
+# Fixing character encoding issues in the original database
+There are many encoding errors in the original PeerView database. These are all caused by MySQL interpreting the raw bytes of a string as ISO 8859-1 when they were supposed to be interpreted as UTF-8.
+
+To fix these, 2 commands need to be run:
+```sql
+ALTER TABLE tbl MODIFY COLUMN col VARBINARY(1000);
+ALTER TABLE tbl MODIFY COLUMN col VARCHAR(...) CHARACTER SET utf8mb4;
+```
+where
+- `tbl` is the table with the column `col` that has the encoding error
+- `...` is the original length of the data.
+
+In phpMyAdmin, you can see the value of `...` in the autocomplete if you try to type in the column name in the "SQL" tab.\
+![image](https://github.com/user-attachments/assets/0ab2d945-3446-49f8-a02e-d59887caf4dc)\
+Here `...` is 64, because `title` was `VARCHAR(64)`.
+
+Alternatively this can also be seen under the "Structure" tab when you view a table.\
+![image](https://github.com/user-attachments/assets/5850a519-8522-4638-8dc0-f2d158bdfb7d)\
+Take note of the value inside `VARCHAR`, this will be the value of `...` in the SQL statements to execute.

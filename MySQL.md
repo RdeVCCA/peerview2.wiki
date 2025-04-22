@@ -32,7 +32,7 @@ Unicode sometimes puts out huge tables that specify letters that are just lowerc
 ## Comparison table
 |     |Exact match        |Ignore trailing space|Ignore case                                             |Ignore trailing space and case              |
 |-----|-------------------|---------------------|--------------------------------------------------------|--------------------------------------------|
-|4.0.0|`utf8mb4_bin_nopad`|`utf8mb4_bin`        |`utf8mb4_unicode_nopad_ci` or `utf8mb4_general_nopad_ci`|`utf8mb4_unicode_ci` or `utf8mb4_general_ci`|
+|4.0.0|`utf8mb4_nopad_bin`|`utf8mb4_bin`        |`utf8mb4_unicode_nopad_ci` or `utf8mb4_general_nopad_ci`|`utf8mb4_unicode_ci` or `utf8mb4_general_ci`|
 |5.2.0|_(no such thing)_  |_(no such thing)_    |`utf8mb4_unicode_520_nopad_ci`                          |`utf8mb4_unicode_520_ci`                    |
 
 The difference between `unicode` and `general` is that `unicode` collations follow Unicode exactly while `general` collations perform some shortcuts to make things a bit faster. However, servers nowadays are fast and the speed boost you get from `general` doesn't matter that much anymore. Use `unicode` instead.

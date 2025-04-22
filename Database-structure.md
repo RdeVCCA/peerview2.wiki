@@ -37,7 +37,7 @@ where
 ## `accounts`
 | Name            | Type  | Collation                                       | Default    | Key properties |
 |-----------------|-------|-------------------------------------------------|------------|----------------|
-| `id`            | `int` |                                                 |            | PK             |
+| `id`            | `int` |                                                 |            | PK, AI         |
 | `email`         | `str` | `utf8mb4_bin`                                   |            | U              |
 | `tag`           | `str` | `utf8mb4_bin` or `utf8mb4_unicode_520_ci` (TBC) | `''`       |                |
 | `points`        | `int` |                                                 | `0`        |                |
@@ -47,7 +47,7 @@ where
 ## `notes`
 | Name            | Type                                                                                                                             | Collation | Default | Key properties |
 |-----------------|----------------------------------------------------------------------------------------------------------------------------------|-----------|---------|----------------|
-| `id`            | `int`                                                                                                                            |           |         | PK             |
+| `id`            | `int`                                                                                                                            |           |         | PK, AI         |
 | `title`         | `str`                                                                                                                            |           |         |                |
 | `description`   | `str`                                                                                                                            |           |         |                |
 | `type`          | `enum('GoogleDocument', 'GoogleDriveFolder', 'GoogleSlides', 'JupyterNoteook', 'Image', 'Video', 'Quizlet', 'Notion', 'Others')` |           |         |                |
@@ -59,5 +59,14 @@ where
 | `status`        | `enum(1, 2, 3)`                                                                                                                  |           | `1`     |                |
 | `creation_date` | `date`                                                                                                                           |           |         |                |
 | `visits`        | `int`                                                                                                                            |           | `0`     |                |
+
+## `comments`
+| Name      | Type   | Collation | Default | Key properties          |
+|-----------|--------|-----------|---------|-------------------------|
+| `id`      | `int`  |           |         | PK, AI                  |
+| `user_id` | `int`  |           |         | REFERENCES(accounts.id) |
+| `note_id` | `int`  |           |         | REFERENCES(notes.id)    |
+| `comment` | `str`  |           |         |                         |
+| `time`    | `unix` |           |         |                         |
 
 ## WIP

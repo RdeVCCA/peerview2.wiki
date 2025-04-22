@@ -2,7 +2,7 @@
 > tl;dr:
 >
 > - Use `utf8mb4` as the character encoding for tables.
-> - Use either `utf8mb4_unicode_520_ci` or `utf8mb4_bin` as the collation for tables.
+> - Use one of `utf8mb4_nopad_bin`, `utf8mb4_bin`, `utf8mb4_unicode_520_nopad_ci` or `utf8mb4_unicode_520_ci` as the collation for tables.
 >   - Read below to see the difference.
 > - Read the sections below to understand what character encoding and collation are.
 

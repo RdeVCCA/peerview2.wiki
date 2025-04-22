@@ -42,6 +42,7 @@ There are many encoding errors in the original PeerView database. These are all 
 
 To fix these, 2 commands need to be run:
 ```sql
+ALTER TABLE tbl MODIFY COLUMN col VARCHAR(1000) CHARACTER SET latin1; -- only needed if importing from a file into a UTF-8 database
 ALTER TABLE tbl MODIFY COLUMN col VARBINARY(1000);
 ALTER TABLE tbl MODIFY COLUMN col VARCHAR(...) CHARACTER SET utf8mb4;
 ```

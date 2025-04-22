@@ -50,6 +50,15 @@ where
 - `tbl` is the table with the column `col` that has the encoding error
 - `...` is the original length of the data.
 
+> [!IMPORTANT]
+> These commands should be run after clicking on a _database_ on the left panel.
+>
+> Make sure you see something like this (I've selected a _database_, `peerview2` to run my SQL commands on):\
+> ![image](https://github.com/user-attachments/assets/1fb67cf4-2e6f-4170-bafb-d1c46a393455)\
+> And not this (I've selected a _table_, `accounts` to run my SQL commands on):\
+> ![image](https://github.com/user-attachments/assets/8dc7a718-4a77-477d-b232-253a11757f75)
+
+
 In phpMyAdmin, you can see the value of `...` in the autocomplete if you try to type in the column name in the "SQL" tab.\
 ![image](https://github.com/user-attachments/assets/0ab2d945-3446-49f8-a02e-d59887caf4dc)\
 Here `...` is 64, because `title` was `VARCHAR(64)`.

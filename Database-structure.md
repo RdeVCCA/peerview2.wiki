@@ -13,9 +13,6 @@ I will use these data types below. Note that they don't suggest anything about t
 - `unix`
   - Refers to a UNIX timestamp (see below). Should be stored internally as an integer.
 
-## UNIX timestamp
-The UNIX timestamp counts the number of seconds since 1st January 1970, 00:00:00 UTC. It is represented as an `int`.
-
 ## ISO 8601
 ISO 8601 is a standard defined to write timestamps. Its main advantage is that you can sort a list of such dates alphabetically and, because of the way it is written, it will come out sorted chronologically (excluding time zone). In short, the standard is
 ```
@@ -67,6 +64,6 @@ where
 | `user_id` | `int`  |           |         | REFERENCES(accounts.id) |
 | `note_id` | `int`  |           |         | REFERENCES(notes.id)    |
 | `comment` | `str`  |           |         |                         |
-| `time`    | `unix` |           |         |                         |
+| `time`    | `date` |           |         |                         |
 
 ## WIP

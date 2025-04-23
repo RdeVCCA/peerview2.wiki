@@ -6,12 +6,10 @@ I will use these data types below. Note that they don't suggest anything about t
 - `bool`
 - `enum()`
   - An enum is a set of possible values that the column can have.
-- A `?` behind means that the field may be `NULL`. It will not be `NULL` otherwise.
-  - Note that in TypeScript, a `?` used the same way actually means a variable could be `undefined`, not `null`.
 - `date`
   - Specifically refers to an ISO 8601 date (see below). Should be stored internally as an ordinary string.
-- `unix`
-  - Refers to a UNIX timestamp (see below). Should be stored internally as an integer.
+- `color`
+  - Specifically refers to a hex code with all letters lowercase e.g. "#abcdef". Should be stored internally as an ordinary string.
 
 ## ISO 8601
 ISO 8601 is a standard defined to write timestamps. Its main advantage is that you can sort a list of such dates alphabetically and, because of the way it is written, it will come out sorted chronologically (excluding time zone). In short, the standard is
@@ -31,6 +29,7 @@ where
 # Databases
 - Note that collations only apply to `str`s. If it's blank, that means it's either not a `str` or the collation is supposed to be `utf8mb4_unicode_520_ci`. For more information look at the "MySQL" wiki page.
 - If there is no default value, then the "default" column will be empty. If it's null, it will be `NULL`. If it's an empty string, it will be `''`.
+- TBC means something is to be confirmed.
 ## `accounts`
 | Name            | Type  | Collation                                       | Default    | Key properties |
 |-----------------|-------|-------------------------------------------------|------------|----------------|
@@ -66,4 +65,65 @@ where
 | `comment` | `str`  |           |         |                         |
 | `time`    | `date` |           |         |                         |
 
-## WIP
+## `notes_creators`
+| Name      | Type  | Collation | Default | Key properties          |
+|-----------|-------|-----------|---------|-------------------------|
+| `user_id` | `int` |           |         | REFERENCES(accounts.id) |
+| `note_id` | `int` |           |         | REFERENCES(notes.id)    |
+
+## `notes_ratings`
+| Name      | Type    | Collation | Default | Key properties          |
+|-----------|---------|-----------|---------|-------------------------|
+| `user_id` | `int`   |           |         | REFERENCES(accounts.id) |
+| `note_id` | `int`   |           |         | REFERENCES(notes.id)    |
+| `rating`  | `float` |           | (TBC)   |                         |
+
+## `notes_subjects`
+| Name      | Type          | Collation | Default | Key properties       |
+|-----------|---------------|-----------|---------|----------------------|
+| `note_id` | `int`         |           |         | REFERENCES(notes.id) |
+| `subject` | `SubjectEnum` |           |         |                      |
+
+where `SubjectEnum` is of type
+```
+enum('SecCID', 'SecArt', 'SecAppreciationOfChineseCulture', 'SecMusic', 'SecDigitalLiteracy', 'SecConversationalMalay', 'SecFoodAndConsumerEducation', 'SecPhysicalEducation', 'SecMathematics', 'SecBiology', 'SecBiologyTalent', 'SecChemistry', 'SecChemistryTalent', 'SecPhysics', 'SecPhysicsTalent', 'SecComputing', 'SecEnglishLanguage', 'SecEnglishLiterature', 'SecHigherChineseLanguage', 'SecChineseLiterature', 'SecGeography', 'SecHistory', 'SecSingaporeStudies', 'SecBiculturalStudies', 'JCChinaStudiesInChineseH2', 'JCChineseLanguageAndLiteratureH2', 'JCEnglishLiteratureH1', 'JCEnglishLiteratureH2', 'JCEconomicsH1', 'JCEconomicsH2', 'JCGeographyH2', 'JCHistoryH2', 'JCTranslationH2', 'JCBiologyH2', 'JCComputingH2', 'JCChemistryH1', 'JCChemistryH2', 'JCChemistryH3', 'JCFurtherMathematicsH2', 'JCPhysicsH2', 'JCPhysicsH3', 'JCMathematicsH1', 'JCMathematicsH2', 'JCMathematicsH3', 'JCGeneralPaperH1', 'JCMotherTongueH1', 'JCProjectWorkH1', 'OtherSubject', 'NonAcademic', 'Invalid')
+```
+
+## `reading_lists`
+| Name      | Type  | Collation | Default | Key properties          |
+|-----------|-------|-----------|---------|-------------------------|
+| `id`      | `int` |           |         | PK, AI                  |
+| `user_id` | `int` |           |         | REFERENCES(accounts.id) |
+| `name`    | `str` |           |         | enum(0, 1, 2, 3)        |
+
+## `notes_lists`
+| Name      | Type  | Collation | Default | Key properties               |
+|-----------|-------|-----------|---------|------------------------------|
+| `id`      | `int` |           |         | PK, AI                       |
+| `note_id` | `int` |           |         | REFERENCES(notes.id)         |
+| `list_id` | `int` |           |         | REFERENCES(reading_lists.id) |
+
+## `last_upload_times`
+| Name      | Type   | Collation | Default | Key properties          |
+|-----------|--------|-----------|---------|-------------------------|
+| `user_id` | `int`  |           |         | REFERENCES(accounts.id) |
+| `time`    | `date` |           |         |                         |
+
+## `canvas_pixels`
+| Name      | Type    | Collation | Default | Key properties          |
+|-----------|---------|-----------|---------|-------------------------|
+| `user_id` | `int`   |           |         | REFERENCES(accounts.id) |
+| `x`       | `int`   |           |         |                         |
+| `y`       | `int`   |           |         |                         |
+| `time`    | `date`  |           |         |                         |
+| `color`   | `color` |           |         |                         |
+
+## `reports`
+| Name          | Type   | Collation | Default | Key properties          |
+|---------------|--------|-----------|---------|-------------------------|
+| `id`          | `int`  |           |         | PK, AI                  |
+| `user_id`     | `int`  |           |         | REFERENCES(accounts.id) |
+| `note_id`     | `int`  |           |         | REFERENCES(notes.id)    |
+| `title`       | `str`  |           |         |                         |
+| `description` | `str`  |           |         |                         |
+| `time`        | `date` |           |         |                         |

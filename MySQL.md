@@ -13,7 +13,11 @@ Computers can only think in terms of binary and not text. Hence, engineers came 
 
 The most notable such table is ASCII which maps Latin letters, common symbols and special characters to numbers 0-127. However, the most common one today is called UTF-8, where every character can take anywhere from 1 to 4 bytes.
 
-Quite a few of RdeV's sites actually have problems with character encoding. The default encoding appears to be ISO/IEC 8859-1:1998 (ISO 8859-1 in short) for whatever reason, and many of the databases actually use this character encoding. The problem is that ISO 8859-1 maps characters slightly differently from UTF-8 and most computers expect UTF-8, so when computers receive info from the database they end up interpreting the bytes wrongly and display garbage.
+Quite a few of RdeV's sites actually have problems with character encoding. The problem is that the databases interpret raw bytes slightly differently from UTF-8 and most computers expect UTF-8, so when computers receive info from the database they end up interpreting the bytes wrongly and display garbage.
+
+Now here's the fun part:
+
+The default encoding is called `latin1`, which refers to ISO/IEC 8859-1:1998 (ISO 8859-1 in short) and many of the databases use `latin1` as their encoding, hence the error. But, according to the [official documentation](https://dev.mysql.com/doc/refman/8.4/en/charset-we-sets.html), `latin1` actually refers to `cp1252`, a **different** character set designed to use up some remaining reserved characters in ISO 8859-1. In other words, every `latin1` string is a `cp1252` string, but not every `cp1252` string is a `latin1` string. Keep this in mind if you're making programs that try to decode the character encoding. In particular, Node.js' `Buffer` class supports `latin1` but not `cp1252` which causes some problems.
 
 ## MySQL and UTF-8
 MySQL in the past messed up UTF-8 encoding slightly by using utf8mb3. utf8mb3 is basically UTF-8, but each character can only take up a maximum of 3 bytes. However, modern UTF-8 also contains characters that need 4 bytes to encode. To fix this, MySQL introduced utf8mb4, which is UTF-8 but every character can occupy up to 4 bytes.

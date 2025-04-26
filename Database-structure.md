@@ -95,7 +95,7 @@ enum('SecCID', 'SecArt', 'SecAppreciationOfChineseCulture', 'SecMusic', 'SecDigi
 |-----------|-------|-----------|---------|----------------------|
 | `id`      | `int` |           |         | PK, AI               |
 | `user_id` | `int` |           |         | REFERENCES(users.id) |
-| `name`    | `str` |           |         | enum(0, 1, 2, 3)     |
+| `name`    | `str` |           |         |                      |
 
 ## `notes_lists`
 | Name      | Type  | Collation | Default | Key properties               |

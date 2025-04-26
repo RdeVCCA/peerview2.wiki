@@ -4,6 +4,7 @@ I will use these data types below. Note that they don't suggest anything about t
 - `float`
 - `int`
 - `bool`
+  - Booleans are actually stored as numbers in MySQL, where 0 is false and 1 is true.
 - `enum()`
   - An enum is a set of possible values that the column can have.
 - `date`
@@ -30,7 +31,7 @@ where
 - Note that collations only apply to `str`s. If it's blank, that means it's either not a `str` or the collation is supposed to be `utf8mb4_unicode_520_ci`. For more information look at the "MySQL" wiki page.
 - If there is no default value, then the "default" column will be empty. If it's null, it will be `NULL`. If it's an empty string, it will be `''`.
 - TBC means something is to be confirmed.
-## `accounts`
+## `users`
 | Name            | Type  | Collation                                       | Default    | Key properties |
 |-----------------|-------|-------------------------------------------------|------------|----------------|
 | `id`            | `int` |                                                 |            | PK, AI         |
@@ -57,26 +58,26 @@ where
 | `visits`        | `int`                                                                                                                            |           | `0`     |                |
 
 ## `comments`
-| Name      | Type   | Collation | Default | Key properties          |
-|-----------|--------|-----------|---------|-------------------------|
-| `id`      | `int`  |           |         | PK, AI                  |
-| `user_id` | `int`  |           |         | REFERENCES(accounts.id) |
-| `note_id` | `int`  |           |         | REFERENCES(notes.id)    |
-| `comment` | `str`  |           |         |                         |
-| `time`    | `date` |           |         |                         |
+| Name      | Type   | Collation | Default | Key properties       |
+|-----------|--------|-----------|---------|----------------------|
+| `id`      | `int`  |           |         | PK, AI               |
+| `user_id` | `int`  |           |         | REFERENCES(users.id) |
+| `note_id` | `int`  |           |         | REFERENCES(notes.id) |
+| `comment` | `str`  |           |         |                      |
+| `time`    | `date` |           |         |                      |
 
 ## `notes_creators`
-| Name      | Type  | Collation | Default | Key properties          |
-|-----------|-------|-----------|---------|-------------------------|
-| `user_id` | `int` |           |         | REFERENCES(accounts.id) |
-| `note_id` | `int` |           |         | REFERENCES(notes.id)    |
+| Name      | Type  | Collation | Default | Key properties       |
+|-----------|-------|-----------|---------|----------------------|
+| `user_id` | `int` |           |         | REFERENCES(users.id) |
+| `note_id` | `int` |           |         | REFERENCES(notes.id) |
 
 ## `notes_ratings`
-| Name      | Type    | Collation | Default | Key properties          |
-|-----------|---------|-----------|---------|-------------------------|
-| `user_id` | `int`   |           |         | REFERENCES(accounts.id) |
-| `note_id` | `int`   |           |         | REFERENCES(notes.id)    |
-| `rating`  | `float` |           | (TBC)   |                         |
+| Name      | Type    | Collation | Default | Key properties       |
+|-----------|---------|-----------|---------|----------------------|
+| `user_id` | `int`   |           |         | REFERENCES(users.id) |
+| `note_id` | `int`   |           |         | REFERENCES(notes.id) |
+| `rating`  | `float` |           | (TBC)   |                      |
 
 ## `notes_subjects`
 | Name      | Type          | Collation | Default | Key properties       |
@@ -90,11 +91,11 @@ enum('SecCID', 'SecArt', 'SecAppreciationOfChineseCulture', 'SecMusic', 'SecDigi
 ```
 
 ## `reading_lists`
-| Name      | Type  | Collation | Default | Key properties          |
-|-----------|-------|-----------|---------|-------------------------|
-| `id`      | `int` |           |         | PK, AI                  |
-| `user_id` | `int` |           |         | REFERENCES(accounts.id) |
-| `name`    | `str` |           |         | enum(0, 1, 2, 3)        |
+| Name      | Type  | Collation | Default | Key properties       |
+|-----------|-------|-----------|---------|----------------------|
+| `id`      | `int` |           |         | PK, AI               |
+| `user_id` | `int` |           |         | REFERENCES(users.id) |
+| `name`    | `str` |           |         | enum(0, 1, 2, 3)     |
 
 ## `notes_lists`
 | Name      | Type  | Collation | Default | Key properties               |
@@ -104,26 +105,45 @@ enum('SecCID', 'SecArt', 'SecAppreciationOfChineseCulture', 'SecMusic', 'SecDigi
 | `list_id` | `int` |           |         | REFERENCES(reading_lists.id) |
 
 ## `last_upload_times`
-| Name      | Type   | Collation | Default | Key properties          |
-|-----------|--------|-----------|---------|-------------------------|
-| `user_id` | `int`  |           |         | REFERENCES(accounts.id) |
-| `time`    | `date` |           |         |                         |
+| Name      | Type   | Collation | Default | Key properties       |
+|-----------|--------|-----------|---------|----------------------|
+| `user_id` | `int`  |           |         | REFERENCES(users.id) |
+| `time`    | `date` |           |         |                      |
 
 ## `canvas_pixels`
-| Name      | Type    | Collation | Default | Key properties          |
-|-----------|---------|-----------|---------|-------------------------|
-| `user_id` | `int`   |           |         | REFERENCES(accounts.id) |
-| `x`       | `int`   |           |         |                         |
-| `y`       | `int`   |           |         |                         |
-| `time`    | `date`  |           |         |                         |
-| `color`   | `color` |           |         |                         |
+| Name      | Type    | Collation | Default | Key properties       |
+|-----------|---------|-----------|---------|----------------------|
+| `user_id` | `int`   |           |         | REFERENCES(users.id) |
+| `x`       | `int`   |           |         |                      |
+| `y`       | `int`   |           |         |                      |
+| `time`    | `date`  |           |         |                      |
+| `color`   | `color` |           |         |                      |
 
 ## `reports`
-| Name          | Type   | Collation | Default | Key properties          |
-|---------------|--------|-----------|---------|-------------------------|
-| `id`          | `int`  |           |         | PK, AI                  |
-| `user_id`     | `int`  |           |         | REFERENCES(accounts.id) |
-| `note_id`     | `int`  |           |         | REFERENCES(notes.id)    |
-| `title`       | `str`  |           |         |                         |
-| `description` | `str`  |           |         |                         |
-| `time`        | `date` |           |         |                         |
+| Name          | Type   | Collation | Default | Key properties       |
+|---------------|--------|-----------|---------|----------------------|
+| `id`          | `int`  |           |         | PK, AI               |
+| `user_id`     | `int`  |           |         | REFERENCES(users.id) |
+| `note_id`     | `int`  |           |         | REFERENCES(notes.id) |
+| `title`       | `str`  |           |         |                      |
+| `description` | `str`  |           |         |                      |
+| `time`        | `date` |           |         |                      |
+
+## `threads`
+| Name          | Type                                      | Collation | Default | Key properties       |
+|---------------|-------------------------------------------|-----------|---------|----------------------|
+| `id`          | `int`                                     |           |         | PK, AI               |
+| `note_id`     | `int`                                     |           |         | REFERENCES(notes.id) |
+| `title`       | `str`                                     |           |         |                      |
+| `description` | `enum('CollaborationRequest', 'Comment')` |           |         |                      |
+
+## `messages`
+| Name          | Type   | Collation | Default | Key properties         |
+|---------------|--------|-----------|---------|------------------------|
+| `id`          | `int`  |           |         | PK, AI                 |
+| `thread_id`   | `int`  |           |         | REFERENCES(threads.id) |
+| `sender_id`   | `int`  |           |         | REFERENCES(users.id)   |
+| `receiver_id` | `int`  |           |         | REFERENCES(users.id)   |
+| `message`     | `str`  |           |         |                        |
+| `read`        | `bool` |           | 0       |                        |
+| `date`        | `date` |           |         |                        |

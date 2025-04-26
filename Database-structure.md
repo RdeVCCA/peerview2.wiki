@@ -67,23 +67,23 @@ where
 | `time`    | `date` |           |         |                      |
 
 ## `notes_creators`
-| Name      | Type  | Collation | Default | Key properties       |
-|-----------|-------|-----------|---------|----------------------|
-| `user_id` | `int` |           |         | REFERENCES(users.id) |
-| `note_id` | `int` |           |         | REFERENCES(notes.id) |
+| Name      | Type  | Collation | Default | Key properties           |
+|-----------|-------|-----------|---------|--------------------------|
+| `user_id` | `int` |           |         | PK, REFERENCES(users.id) |
+| `note_id` | `int` |           |         | PK, REFERENCES(notes.id) |
 
 ## `notes_ratings`
-| Name      | Type    | Collation | Default | Key properties       |
-|-----------|---------|-----------|---------|----------------------|
-| `user_id` | `int`   |           |         | REFERENCES(users.id) |
-| `note_id` | `int`   |           |         | REFERENCES(notes.id) |
-| `rating`  | `float` |           | (TBC)   |                      |
+| Name      | Type    | Collation | Default | Key properties           |
+|-----------|---------|-----------|---------|--------------------------|
+| `user_id` | `int`   |           |         | PK, REFERENCES(users.id) |
+| `note_id` | `int`   |           |         | PK, REFERENCES(notes.id) |
+| `rating`  | `float` |           | (TBC)   |                          |
 
 ## `notes_subjects`
-| Name      | Type          | Collation | Default | Key properties       |
-|-----------|---------------|-----------|---------|----------------------|
-| `note_id` | `int`         |           |         | REFERENCES(notes.id) |
-| `subject` | `SubjectEnum` |           |         |                      |
+| Name      | Type          | Collation | Default | Key properties           |
+|-----------|---------------|-----------|---------|--------------------------|
+| `note_id` | `int`         |           |         | PK, REFERENCES(notes.id) |
+| `subject` | `SubjectEnum` |           |         |                          |
 
 where `SubjectEnum` is of type
 ```
@@ -105,19 +105,19 @@ enum('SecCID', 'SecArt', 'SecAppreciationOfChineseCulture', 'SecMusic', 'SecDigi
 | `list_id` | `int` |           |         | REFERENCES(reading_lists.id) |
 
 ## `last_upload_times`
-| Name      | Type   | Collation | Default | Key properties       |
-|-----------|--------|-----------|---------|----------------------|
-| `user_id` | `int`  |           |         | REFERENCES(users.id) |
-| `time`    | `date` |           |         |                      |
+| Name      | Type   | Collation | Default | Key properties           |
+|-----------|--------|-----------|---------|--------------------------|
+| `user_id` | `int`  |           |         | PK, REFERENCES(users.id) |
+| `time`    | `date` |           |         |                          |
 
 ## `canvas_pixels`
-| Name      | Type    | Collation | Default | Key properties       |
-|-----------|---------|-----------|---------|----------------------|
-| `user_id` | `int`   |           |         | REFERENCES(users.id) |
-| `x`       | `int`   |           |         |                      |
-| `y`       | `int`   |           |         |                      |
-| `time`    | `date`  |           |         |                      |
-| `color`   | `color` |           |         |                      |
+| Name      | Type    | Collation | Default | Key properties           |
+|-----------|---------|-----------|---------|--------------------------|
+| `user_id` | `int`   |           |         | PK, REFERENCES(users.id) |
+| `x`       | `int`   |           |         |                          |
+| `y`       | `int`   |           |         |                          |
+| `time`    | `date`  |           |         |                          |
+| `color`   | `color` |           |         |                          |
 
 ## `reports`
 | Name          | Type   | Collation | Default | Key properties       |

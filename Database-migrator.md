@@ -20,5 +20,6 @@ Take note that `db_migrate.ts` **does not** guarantee the correctness of the dat
 - Rename columns and drop unused ones
 - Convert all data into coherent types (as documented in this wiki's "Database structure")
 - Correct encoding errors
+
 It will not:
 - Guarantee that the output data can fulfill unique, primary key and foreign key constrains

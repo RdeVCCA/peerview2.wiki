@@ -22,4 +22,4 @@ Take note that `db_migrate.ts` **does not** guarantee the correctness of the dat
 - Correct encoding errors
 
 It will not:
-- Guarantee that the output data can fulfill unique, primary key and foreign key constrains
+- Guarantee that the output data can fulfill unique, primary key and foreign key constraints

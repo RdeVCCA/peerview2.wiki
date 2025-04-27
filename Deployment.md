@@ -9,7 +9,7 @@ _(don't confuse this with the "Development" page)_
 > - At the top of the list of previous workflow runs, click on the "Run workflow" button.
 > - In the dropdown that appears, click the green "Run workflow" button.
 > - Wait for the new workflow to appear and finish.
-> - There is no need to restart the Node.js app in cPanel.
+> - There is no need to restart the Node.js app in cPanel, but the first time the page loads might take a while.
 
 In most situations, when you want to deploy a project to cPanel, you:
 - log into cPanel

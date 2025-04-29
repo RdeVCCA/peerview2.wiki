@@ -57,6 +57,10 @@ where
 | `creation_date` | `date`                                                                                                                           |           |         |                |
 | `visits`        | `int`                                                                                                                            |           | `0`     |                |
 
+```sql
+ALTER TABLE `notes` CHANGE `id` `id` INT(3) NOT NULL AUTO_INCREMENT, ADD PRIMARY KEY (`id`), CHANGE `title` `title` VARCHAR(63) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL, CHANGE `description` `description` VARCHAR(3239) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL, CHANGE `type` `type` VARCHAR(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL, CHANGE `link` `link` VARCHAR(131) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL, CHANGE `topics` `topics` VARCHAR(233) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL DEFAULT '', CHANGE `year` `year` INT(1) NOT NULL, CHANGE `term` `term` INT(1) NOT NULL DEFAULT '1', CHANGE `is_file` `is_file` VARCHAR(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL, CHANGE `status` `status` INT(1) NOT NULL DEFAULT '1', CHANGE `creation_time` `creation_time` VARCHAR(25) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL, CHANGE `visits` `visits` INT(6) NOT NULL DEFAULT '0';
+```
+
 ## `comments`
 | Name      | Type   | Collation | Default | Key properties       |
 |-----------|--------|-----------|---------|----------------------|

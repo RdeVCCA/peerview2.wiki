@@ -114,9 +114,9 @@ enum('SecCID', 'SecArt', 'SecAppreciationOfChineseCulture', 'SecMusic', 'SecDigi
 | Name      | Type    | Collation | Default | Key properties           |
 |-----------|---------|-----------|---------|--------------------------|
 | `user_id` | `int`   |           |         | PK, REFERENCES(users.id) |
-| `x`       | `int`   |           |         |                          |
-| `y`       | `int`   |           |         |                          |
-| `time`    | `date`  |           |         |                          |
+| `x`       | `int`   |           |         | PK                       |
+| `y`       | `int`   |           |         | PK                       |
+| `time`    | `date`  |           |         | PK                       |
 | `color`   | `color` |           |         |                          |
 
 ## `reports`

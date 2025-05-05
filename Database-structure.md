@@ -124,6 +124,12 @@ Despite what it looks like, this table does not actually store the history of th
 | `user_id` | `int`   |           |         | REFERENCES(users.id) |
 | `color`   | `color` |           |         |                      |
 
+```sql
+ALTER TABLE `canvas_pixels` CHANGE `x` `x` INT(2) NOT NULL, CHANGE `y` `y` INT(2) NOT NULL, CHANGE `user_id` `user_id` INT(3) NOT NULL, CHANGE `color` `color` VARCHAR(7) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL;
+ALTER TABLE `canvas_pixels` DROP PRIMARY KEY, ADD PRIMARY KEY(`x`, `y`);
+```
+
+
 ## `reports`
 | Name          | Type   | Collation | Default | Key properties       |
 |---------------|--------|-----------|---------|----------------------|

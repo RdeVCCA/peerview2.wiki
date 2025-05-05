@@ -115,13 +115,14 @@ enum('SecCID', 'SecArt', 'SecAppreciationOfChineseCulture', 'SecMusic', 'SecDigi
 | `time`    | `date` |           |         |                          |
 
 ## `canvas_pixels`
-| Name      | Type    | Collation | Default | Key properties           |
-|-----------|---------|-----------|---------|--------------------------|
-| `user_id` | `int`   |           |         | PK, REFERENCES(users.id) |
-| `x`       | `int`   |           |         | PK                       |
-| `y`       | `int`   |           |         | PK                       |
-| `time`    | `date`  |           |         | PK                       |
-| `color`   | `color` |           |         |                          |
+Despite what it looks like, this table does not actually store the history of the canvas. Old pixels are overwritten when new ones are stored. Thus the time field is not needed.
+
+| Name      | Type    | Collation | Default | Key properties       |
+|-----------|---------|-----------|---------|----------------------|
+| `x`       | `int`   |           |         | PK                   |
+| `y`       | `int`   |           |         | PK                   |
+| `user_id` | `int`   |           |         | REFERENCES(users.id) |
+| `color`   | `color` |           |         |                      |
 
 ## `reports`
 | Name          | Type   | Collation | Default | Key properties       |

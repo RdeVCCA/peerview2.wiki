@@ -127,6 +127,7 @@ Despite what it looks like, this table does not actually store the history of th
 ```sql
 ALTER TABLE `canvas_pixels` CHANGE `x` `x` INT(2) NOT NULL, CHANGE `y` `y` INT(2) NOT NULL, CHANGE `user_id` `user_id` INT(3) NOT NULL, CHANGE `color` `color` VARCHAR(7) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL;
 ALTER TABLE `canvas_pixels` DROP PRIMARY KEY, ADD PRIMARY KEY(`x`, `y`);
+ALTER TABLE `canvas_pixels` ADD  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE RESTRICT ON UPDATE RESTRICT;
 ```
 
 

@@ -115,7 +115,7 @@ enum('SecCID', 'SecArt', 'SecAppreciationOfChineseCulture', 'SecMusic', 'SecDigi
 | `time`    | `date` |           |         |                          |
 
 ## `canvas_pixels`
-Despite what it looks like, this table does not actually store the history of the canvas. Old pixels are overwritten when new ones are stored. Thus the time field is not needed.
+Despite what it looks like, the original table did not actually store the history of the canvas. Old pixels were overwritten when new ones are stored. Thus the `time` field will not be carried over to the new database.
 
 | Name      | Type    | Collation | Default | Key properties       |
 |-----------|---------|-----------|---------|----------------------|

@@ -24,4 +24,4 @@ Take note that `db_migrate.ts` **does not** guarantee the correctness of the dat
 It will not:
 - Guarantee that the output data can fulfill unique, primary key and foreign key constraints
 - Guarantee that it can map the old way of storing subjects (via the `subjects` table) to the new way (storing string values directly) because not every combination of H-level and subject maps to a valid JC subject (for example, there is no H2 English).
-  - Subjects that failed to be converted will be given the `'Invalid'` value.
+  - Subjects that failed to be converted will be given the `'Invalid'` value. This value is not supposed to appear in the database, and any notes with an `Invalid` subject should be assigned a valid subject manually.

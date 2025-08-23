@@ -22,7 +22,7 @@ CREATE TABLE messages (
 );
 ```
 
-You can also use GUI programs like DBeaver, but I've never tried any of them. Alternatively you can use phpMyAdmin to manage your MySQL server, but that requires you to set up a PHP server (either manually or with XAMPP on Windows).
+You can also use GUI programs like DBeaver, but I've never tried using any of them to populate a database. Alternatively you can use phpMyAdmin to manage your MySQL server, but that requires you to set up a PHP server (either manually or with XAMPP on Windows).
 
 # Git clone
 Just clone the repository.
@@ -52,19 +52,14 @@ to install all required dependencies.
 
 ## NPM tasks
 > [!CAUTION]
-> **NEVER** run any of these in cPanel! None of these will work in cPanel and will cause massive problems like spawning processes until it hits the limit, making the Node app impossible to stop and more.
+> **NEVER** run this in cPanel! It will not work in cPanel and will cause massive problems like spawning processes until it hits the limit, making the Node app impossible to stop and more.
 >
 > To deploy the code to the server, read the "Deployment" page.
 
-I have defined 3 tasks in `package.json`:
-- Running `npm run dev` will start a development server that will auto-refresh when you change a file.
-  - Note that you don't have to compile the TypeScript files beforehand for this to work.
-  - This command **will not** compile the TypeScript files for you.
-- `npm run build` will compile all TypeScript files into a `dist/` folder.
-  - This is **not** what Github Actions uses to compile the TypeScript files.
-- `npm run start` will start the server.
-  - This is **assuming you have compiled with `npm run build`**.
-  - This is **not** what the server in cPanel runs to start the server (although for now they do call the same script, this may change in the future).
+Running `npm run dev` will start a development server that will auto-refresh when you change a file.
+- Note that you don't have to compile the TypeScript and SCSS files beforehand for this to work.
+- This command **will not** compile the TypeScript files for you, but it will compile SCSS files for you.
+  - The created SCSS files **will not** be pushed to Github, as they are excluded using `.gitignore`.
 
 # Testing
 Now you can go to <http://localhost:3000> to see your site.

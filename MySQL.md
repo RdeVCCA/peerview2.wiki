@@ -42,6 +42,9 @@ Unicode sometimes puts out huge tables that specify letters that are just lowerc
 The difference between `unicode` and `general` is that `unicode` collations follow Unicode exactly while `general` collations perform some shortcuts to make things a bit faster. However, servers nowadays are fast and the speed boost you get from `general` doesn't matter that much anymore. Use `unicode` instead.
 
 # Fixing character encoding issues in the original database
+> [!NOTE]
+> The database migrator `db_migrate` will fix encoding errors for you.
+
 There are many encoding errors in the original PeerView database. These are all caused by MySQL interpreting the raw bytes of a string as ISO 8859-1 when they were supposed to be interpreted as UTF-8.
 
 To fix these, 2 commands need to be run:

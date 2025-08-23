@@ -34,8 +34,8 @@ To use it, click on the "Actions" button on the top, then on the left click "Com
 
 In this case I told it to:
 - set up Node.js 18
-- compile the TypeScript code
-- put all used files into a folder (this means files like .gitignore and flake.nix are not deployed)
+- compile the TypeScript and SCSS code
+- delete all unneeded files, including the original TypeScript and SCSS source files (this means files like .gitignore and flake.nix are not deployed)
 - copy the files to the server via SSH.
 
 SSH, or Secure SHell, is basically a way you can get terminal access to a remote server on your own computer. In this case, I give the allocated server access to the cPanel server and tell it to copy the files over.

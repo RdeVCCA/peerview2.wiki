@@ -1,4 +1,4 @@
-The teck stack currently used is
+The tech stack currently used is
 - Frontend
   - Nunjucks (templating engine)
   - CSS (styles)
@@ -19,6 +19,9 @@ Plus, the Nunjucks docs literally state how to use it with Express.
 
 ## Express
 Express was chosen because it was widely adopted. I was hoping to use Node.js' large ecosystem to make some coding tasks easier (especially authentication) and Express is very commonly used so I chose it.
+
+## SCSS
+There was a time, not long ago, when I thought that SCSS wasn't needed. It still isn't, but I treat the features it provides as nice-to-haves. More importantly, I already integrated SCSS into the app and don't want to undo it.
 
 ## TypeScript
 In cPanel you are only offered 4 options for your backend:
@@ -47,11 +50,6 @@ On top of that, most popular frontend frameworks introduce a metric ton of tooli
 
 Compare this with Nunjucks. It's basically a JS package that converts template files (`.njk`) to valid HTML for your server to hand over to the browser. I'm not saying it's simple, but it's way more intuitive and doesn't come with all that garbage, plus I can actually guarantee that the HTML output is not only human readable, but also has changed only in the places I told it to, when I have to debug the HTML output.
 
-## SCSS
-~Sass or SCSS are languages that compile to CSS. I'm trying to redesign PeerView so that it isn't too difficult to implement (unlike the original, huh I wonder who designed it), thus there really is no need for these. At most it helps save maybe 2-3 lines of CSS per file? I don't really want to deal with compiling even more files on top of TS.~
-
-EDIT: currently considering Less. I realized that having mixins would save a bit of repetitive code, but for now I haven't looked into how to integrate Less with Express yet.
-
 ## Tailwind
 ...just write CSS?
 
@@ -63,4 +61,4 @@ Backend programming isn't very forgiving, if you make a mistake somewhere and pu
 
 Python (Flask specifically) was a very compelling reason to use Python because it is taught in Computing lessons. But then I realized that this choice doesn't matter for people who don't take Computing; what matters more is that future maintainers can understand what the Express code does.
 
-Plus TS web dev experience probably looks a lot better than Python web dev experience on a resume.
+Plus TS web dev experience probably looks a lot better than Python web dev experience on a résumé. Maybe. In practice I don't think people really want any sort of JS on the backend.

@@ -1,7 +1,7 @@
 The tech stack currently used is
 - Frontend
   - Nunjucks (templating engine)
-  - CSS (styles)
+  - SCSS (styles)
   - JavaScript (scripts)
 - Backend
   - TypeScript (lanugage)

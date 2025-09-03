@@ -6,7 +6,7 @@ The tech stack currently used is
 - Backend
   - TypeScript (lanugage)
   - Express (framework)
-  - Node.js 18 (JavaScript runtime)
+  - Node.js 22 (JavaScript runtime)
   - MySQL (database)
 
 # Why...

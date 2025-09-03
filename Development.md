@@ -1,7 +1,7 @@
 _(don't confuse this with the "Deployment" page)_
 
 In order to set up peerview2 development, you need:
-- Node.js 18 (cPanel uses Node.js 18.20.7)
+- Node.js 18 (cPanel uses Node.js 22.16.0)
 - MariaDB 10 (cPanel uses MariaDB 10.11.11)
 
 # MariaDB

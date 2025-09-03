@@ -3,7 +3,7 @@ On cPanel some work has to be done to get everything set up.
 In cPanel, there is an option to set up a Node.js app. This is what we use to run the server script (the JS file that sets up the server).
 
 Upon clicking on it, you can make a new Node.js app. This involves
-- selecting the Node.js version (18 is the recommended one)
+- selecting the Node.js version (this project is using 22.16.0 even when the recommended one is 18.20.8, this is because Node 18 has reached End of Life)
 - specifying where your server script is in the filesystem
 - where your deployment folder is
 

@@ -4,7 +4,7 @@ The tech stack currently used is
   - SCSS (styles)
   - JavaScript (scripts)
 - Backend
-  - TypeScript (lanugage)
+  - TypeScript (language)
   - Express (framework)
   - Node.js 22 (JavaScript runtime)
   - MySQL (database)

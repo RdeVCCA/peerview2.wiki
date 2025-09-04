@@ -1,16 +1,6 @@
-The database migrator's files are located in the `db_migrate` folder.
+The database migrator's files are located in the `db_migrate` folder in the `peerview-db-migrator` repository.
 
 The database migrator is a script that only has to run **once**. Its only job is to generate CSV files that can be imported directly into the MySQL server via phpMyAdmin.
-
-# Usage
-- Export every table as CSV from phpMyAdmin
-- Import every table into DB Browser for SQLite (this will lag, wait around 2 minutes)
-- Export every table as JSON from DB Browser
-  - The reason is because the JSON export from phpMyAdmin exports every value as a string, even numbers. DB Browser corrects this.
-- Store all files in a folder called `data_json`.
-- Run `npx tsx db_migrate/db_migrate.ts`.
-- The script should produce a folder called `data_new`, containing CSVs of all the new data.
-- Import the new CSVs into phpMyAdmin.
 
 Take note that `db_migrate.ts` **does not** guarantee the correctness of the data. In other words, if the original database has mistakes (like duplicate usernames), then the output data will contain the same mistakes.
 

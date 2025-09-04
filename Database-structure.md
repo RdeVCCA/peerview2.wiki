@@ -32,30 +32,30 @@ where
 - If there is no default value, then the "default" column will be empty. If it's null, it will be `NULL`. If it's an empty string, it will be `''`.
 - TBC means something is to be confirmed.
 ## `users`
-| Name            | Type  | Collation                                       | Default    | Key properties |
-|-----------------|-------|-------------------------------------------------|------------|----------------|
-| `id`            | `int` |                                                 |            | PK, AI         |
-| `email`         | `str` | `utf8mb4_bin`                                   |            | U              |
-| `tag`           | `str` | `utf8mb4_bin` or `utf8mb4_unicode_520_ci` (TBC) | `''`       |                |
-| `points`        | `int` |                                                 | `0`        |                |
-| `pfp_link`      | `str` | `utf8mb4_bin`                                   | `''` (TBC) |                |
-| `notes_visited` | `int` |                                                 | `0`        |                |
+| Name           | Type  | Collation                                       | Default    | Key properties |
+|----------------|-------|-------------------------------------------------|------------|----------------|
+| `id`           | `int` |                                                 |            | PK, AI         |
+| `email`        | `str` | `utf8mb4_bin`                                   |            | U              |
+| `tag`          | `str` | `utf8mb4_bin` or `utf8mb4_unicode_520_ci` (TBC) | `''`       |                |
+| `points`       | `int` |                                                 | `0`        |                |
+| `pfpLink`      | `str` | `utf8mb4_bin`                                   | `''` (TBC) |                |
+| `notesVisited` | `int` |                                                 | `0`        |                |
 
 ## `notes`
-| Name            | Type                                                                                                                             | Collation | Default | Key properties |
-|-----------------|----------------------------------------------------------------------------------------------------------------------------------|-----------|---------|----------------|
-| `id`            | `int`                                                                                                                            |           |         | PK, AI         |
-| `title`         | `str`                                                                                                                            |           |         |                |
-| `description`   | `str`                                                                                                                            |           |         |                |
-| `type`          | `enum('GoogleDocument', 'GoogleDriveFolder', 'GoogleSlides', 'JupyterNoteook', 'Image', 'Video', 'Quizlet', 'Notion', 'Others')` |           |         |                |
-| `link`          | `str`                                                                                                                            |           |         |                |
-| `topics`        | `str`                                                                                                                            |           | `''`    |                |
-| `year`          | `enum(1, 2, 3, 4, 5, 6, 7)`                                                                                                      |           |         |                |
-| `term`          | `enum(1, 2, 3, 4)`                                                                                                               |           | `1`     |                |
-| `is_file`       | `bool`                                                                                                                           |           |         |                |
-| `status`        | `enum(1, 2, 3)`                                                                                                                  |           | `1`     |                |
-| `creation_date` | `date`                                                                                                                           |           |         |                |
-| `visits`        | `int`                                                                                                                            |           | `0`     |                |
+| Name           | Type                                                                                                                             | Collation | Default | Key properties |
+|----------------|----------------------------------------------------------------------------------------------------------------------------------|-----------|---------|----------------|
+| `id`           | `int`                                                                                                                            |           |         | PK, AI         |
+| `title`        | `str`                                                                                                                            |           |         |                |
+| `description`  | `str`                                                                                                                            |           |         |                |
+| `type`         | `enum('GoogleDocument', 'GoogleDriveFolder', 'GoogleSlides', 'JupyterNoteook', 'Image', 'Video', 'Quizlet', 'Notion', 'Others')` |           |         |                |
+| `link`         | `str`                                                                                                                            |           |         |                |
+| `topics`       | `str`                                                                                                                            |           | `''`    |                |
+| `year`         | `enum(1, 2, 3, 4, 5, 6, 7)`                                                                                                      |           |         |                |
+| `term`         | `enum(1, 2, 3, 4)`                                                                                                               |           | `1`     |                |
+| `isFile`       | `bool`                                                                                                                           |           |         |                |
+| `status`       | `enum(1, 2, 3)`                                                                                                                  |           | `1`     |                |
+| `creationDate` | `date`                                                                                                                           |           |         |                |
+| `visits`       | `int`                                                                                                                            |           | `0`     |                |
 
 ```sql
 ALTER TABLE `notes` CHANGE `id` `id` INT(3) NOT NULL AUTO_INCREMENT, ADD PRIMARY KEY (`id`), CHANGE `title` `title` VARCHAR(63) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL, CHANGE `description` `description` VARCHAR(3239) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL, CHANGE `type` `type` VARCHAR(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL, CHANGE `link` `link` VARCHAR(131) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL, CHANGE `topics` `topics` VARCHAR(233) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL DEFAULT '', CHANGE `year` `year` INT(1) NOT NULL, CHANGE `term` `term` INT(1) NOT NULL DEFAULT '1', CHANGE `is_file` `is_file` VARCHAR(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL, CHANGE `status` `status` INT(1) NOT NULL DEFAULT '1', CHANGE `creation_time` `creation_time` VARCHAR(25) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL, CHANGE `visits` `visits` INT(6) NOT NULL DEFAULT '0';
@@ -65,28 +65,28 @@ ALTER TABLE `notes` CHANGE `id` `id` INT(3) NOT NULL AUTO_INCREMENT, ADD PRIMARY
 | Name      | Type   | Collation | Default | Key properties       |
 |-----------|--------|-----------|---------|----------------------|
 | `id`      | `int`  |           |         | PK, AI               |
-| `user_id` | `int`  |           |         | REFERENCES(users.id) |
-| `note_id` | `int`  |           |         | REFERENCES(notes.id) |
+| `userId`  | `int`  |           |         | REFERENCES(users.id) |
+| `noteId`  | `int`  |           |         | REFERENCES(notes.id) |
 | `comment` | `str`  |           |         |                      |
 | `time`    | `date` |           |         |                      |
 
-## `notes_creators`
-| Name      | Type  | Collation | Default | Key properties           |
-|-----------|-------|-----------|---------|--------------------------|
-| `user_id` | `int` |           |         | PK, REFERENCES(users.id) |
-| `note_id` | `int` |           |         | PK, REFERENCES(notes.id) |
+## `notesCreators`
+| Name     | Type  | Collation | Default | Key properties           |
+|----------|-------|-----------|---------|--------------------------|
+| `userId` | `int` |           |         | PK, REFERENCES(users.id) |
+| `noteId` | `int` |           |         | PK, REFERENCES(notes.id) |
 
-## `notes_ratings`
-| Name      | Type    | Collation | Default | Key properties           |
-|-----------|---------|-----------|---------|--------------------------|
-| `user_id` | `int`   |           |         | PK, REFERENCES(users.id) |
-| `note_id` | `int`   |           |         | PK, REFERENCES(notes.id) |
-| `rating`  | `float` |           | (TBC)   |                          |
+## `notesRatings`
+| Name     | Type    | Collation | Default | Key properties           |
+|----------|---------|-----------|---------|--------------------------|
+| `userId` | `int`   |           |         | PK, REFERENCES(users.id) |
+| `noteId` | `int`   |           |         | PK, REFERENCES(notes.id) |
+| `rating` | `float` |           | (TBC)   |                          |
 
-## `notes_subjects`
+## `notesSubjects`
 | Name      | Type          | Collation | Default | Key properties           |
 |-----------|---------------|-----------|---------|--------------------------|
-| `note_id` | `int`         |           |         | PK, REFERENCES(notes.id) |
+| `noteId`  | `int`         |           |         | PK, REFERENCES(notes.id) |
 | `subject` | `SubjectEnum` |           |         |                          |
 
 where `SubjectEnum` is of type
@@ -96,35 +96,35 @@ enum('SecCID', 'SecArt', 'SecAppreciationOfChineseCulture', 'SecMusic', 'SecDigi
 
 If migrating the database using `db_migrator.ts`, some subjects may be `'Invalid'`. `'Invalid'` is not a valid value and it indicates that the subject conversion failed and the correct subject has to be manually assigned based on the contents of the note.
 
-## `reading_lists`
-| Name      | Type  | Collation | Default | Key properties       |
-|-----------|-------|-----------|---------|----------------------|
-| `id`      | `int` |           |         | PK, AI               |
-| `user_id` | `int` |           |         | REFERENCES(users.id) |
-| `name`    | `str` |           |         |                      |
+## `readingLists`
+| Name     | Type  | Collation | Default | Key properties       |
+|----------|-------|-----------|---------|----------------------|
+| `id`     | `int` |           |         | PK, AI               |
+| `userId` | `int` |           |         | REFERENCES(users.id) |
+| `name`   | `str` |           |         |                      |
 
-## `notes_lists`
-| Name      | Type  | Collation | Default | Key properties               |
-|-----------|-------|-----------|---------|------------------------------|
-| `id`      | `int` |           |         | PK, AI                       |
-| `note_id` | `int` |           |         | REFERENCES(notes.id)         |
-| `list_id` | `int` |           |         | REFERENCES(reading_lists.id) |
+## `notesLists`
+| Name     | Type  | Collation | Default | Key properties               |
+|----------|-------|-----------|---------|------------------------------|
+| `id`     | `int` |           |         | PK, AI                       |
+| `noteId` | `int` |           |         | REFERENCES(notes.id)         |
+| `listId` | `int` |           |         | REFERENCES(reading_lists.id) |
 
-## `last_upload_times`
-| Name      | Type   | Collation | Default | Key properties           |
-|-----------|--------|-----------|---------|--------------------------|
-| `user_id` | `int`  |           |         | PK, REFERENCES(users.id) |
-| `time`    | `date` |           |         |                          |
+## `lastUploadTimes`
+| Name     | Type   | Collation | Default | Key properties           |
+|----------|--------|-----------|---------|--------------------------|
+| `userId` | `int`  |           |         | PK, REFERENCES(users.id) |
+| `time`   | `date` |           |         |                          |
 
-## `canvas_pixels`
+## `canvasPixels`
 Despite what it looks like, the original table did not actually store the history of the canvas. Old pixels were overwritten when new ones were stored. Thus the `time` field will not be carried over to the new database.
 
-| Name      | Type    | Collation | Default | Key properties       |
-|-----------|---------|-----------|---------|----------------------|
-| `x`       | `int`   |           |         | PK                   |
-| `y`       | `int`   |           |         | PK                   |
-| `user_id` | `int`   |           |         | REFERENCES(users.id) |
-| `color`   | `color` |           |         |                      |
+| Name     | Type    | Collation     | Default | Key properties       |
+|----------|---------|---------------|---------|----------------------|
+| `x`      | `int`   |               |         | PK                   |
+| `y`      | `int`   |               |         | PK                   |
+| `userId` | `int`   |               |         | REFERENCES(users.id) |
+| `color`  | `color` | `utf8mb4_bin` |         |                      |
 
 ```sql
 ALTER TABLE `canvas_pixels` CHANGE `x` `x` INT(2) NOT NULL, CHANGE `y` `y` INT(2) NOT NULL, CHANGE `user_id` `user_id` INT(3) NOT NULL, CHANGE `color` `color` VARCHAR(7) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL;
@@ -137,8 +137,8 @@ ALTER TABLE `canvas_pixels` ADD  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`
 | Name          | Type   | Collation | Default | Key properties       |
 |---------------|--------|-----------|---------|----------------------|
 | `id`          | `int`  |           |         | PK, AI               |
-| `user_id`     | `int`  |           |         | REFERENCES(users.id) |
-| `note_id`     | `int`  |           |         | REFERENCES(notes.id) |
+| `userId`      | `int`  |           |         | REFERENCES(users.id) |
+| `noteId`      | `int`  |           |         | REFERENCES(notes.id) |
 | `title`       | `str`  |           |         |                      |
 | `description` | `str`  |           |         |                      |
 | `time`        | `date` |           |         |                      |
@@ -147,17 +147,17 @@ ALTER TABLE `canvas_pixels` ADD  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`
 | Name          | Type                                      | Collation | Default | Key properties       |
 |---------------|-------------------------------------------|-----------|---------|----------------------|
 | `id`          | `int`                                     |           |         | PK, AI               |
-| `note_id`     | `int`                                     |           |         | REFERENCES(notes.id) |
+| `noteId`      | `int`                                     |           |         | REFERENCES(notes.id) |
 | `title`       | `str`                                     |           |         |                      |
 | `description` | `enum('CollaborationRequest', 'Comment')` |           |         |                      |
 
 ## `messages`
-| Name          | Type   | Collation | Default | Key properties         |
-|---------------|--------|-----------|---------|------------------------|
-| `id`          | `int`  |           |         | PK, AI                 |
-| `thread_id`   | `int`  |           |         | REFERENCES(threads.id) |
-| `sender_id`   | `int`  |           |         | REFERENCES(users.id)   |
-| `receiver_id` | `int`  |           |         | REFERENCES(users.id)   |
-| `message`     | `str`  |           |         |                        |
-| `read`        | `bool` |           | 0       |                        |
-| `date`        | `date` |           |         |                        |
+| Name         | Type   | Collation | Default | Key properties         |
+|--------------|--------|-----------|---------|------------------------|
+| `id`         | `int`  |           |         | PK, AI                 |
+| `threadId`   | `int`  |           |         | REFERENCES(threads.id) |
+| `senderId`   | `int`  |           |         | REFERENCES(users.id)   |
+| `receiverId` | `int`  |           |         | REFERENCES(users.id)   |
+| `message`    | `str`  |           |         |                        |
+| `read`       | `bool` |           | 0       |                        |
+| `date`       | `date` |           |         |                        |

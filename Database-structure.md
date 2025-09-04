@@ -104,11 +104,11 @@ If migrating the database using `db_migrator.ts`, some subjects may be `'Invalid
 | `name`   | `str` |           |         |                      |
 
 ## `notesLists`
-| Name     | Type  | Collation | Default | Key properties               |
-|----------|-------|-----------|---------|------------------------------|
-| `id`     | `int` |           |         | PK, AI                       |
-| `noteId` | `int` |           |         | REFERENCES(notes.id)         |
-| `listId` | `int` |           |         | REFERENCES(reading_lists.id) |
+| Name     | Type  | Collation | Default | Key properties              |
+|----------|-------|-----------|---------|-----------------------------|
+| `id`     | `int` |           |         | PK, AI                      |
+| `noteId` | `int` |           |         | REFERENCES(notes.id)        |
+| `listId` | `int` |           |         | REFERENCES(readingLists.id) |
 
 ## `lastUploadTimes`
 | Name     | Type   | Collation | Default | Key properties           |

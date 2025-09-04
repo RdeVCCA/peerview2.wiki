@@ -7,6 +7,7 @@ I will use these data types below. Note that they don't suggest anything about t
   - Booleans are actually stored as numbers in MySQL, where 0 is false and 1 is true.
 - `enum()`
   - An enum is a set of possible values that the column can have.
+  - In the actual database, just use the data type that the enum stores, e.g. an enum of `int` should be stored as a column of type `int`.
 - `date`
   - Specifically refers to an ISO 8601 date (see below). Should be stored internally as an ordinary string.
 - `color`
@@ -54,7 +55,7 @@ where
 | `year`         | `enum(1, 2, 3, 4, 5, 6, 7)`                                                                                                      |           |         |                |
 | `term`         | `enum(1, 2, 3, 4)`                                                                                                               |           | `1`     |                |
 | `isFile`       | `bool`                                                                                                                           |           |         |                |
-| `status`       | `enum(1, 2, 3)`                                                                                                                  |           | `1`     |                |
+| `status`       | `enum(1, 2, 3)` (TBC)                                                                                                            |           | `1`     |                |
 | `creationDate` | `date`                                                                                                                           |           |         |                |
 | `visits`       | `int`                                                                                                                            |           | `0`     |                |
 

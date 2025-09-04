@@ -36,6 +36,7 @@ where
 |----------------|-------|-------------------------------------------------|------------|----------------|
 | `id`           | `int` |                                                 |            | PK, AI         |
 | `email`        | `str` | `utf8mb4_bin`                                   |            | U              |
+| `username`     | `str` | `utf8mb4_unicode_520_ci`                        |            |                |
 | `tag`          | `str` | `utf8mb4_bin` or `utf8mb4_unicode_520_ci` (TBC) | `''`       |                |
 | `points`       | `int` |                                                 | `0`        |                |
 | `pfpLink`      | `str` | `utf8mb4_bin`                                   | `''` (TBC) |                |
